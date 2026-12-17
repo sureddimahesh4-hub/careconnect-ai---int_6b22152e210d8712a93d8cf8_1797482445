@@ -1,0 +1,121 @@
+Ready to export for Skill Wallet Deliverable #1.
+Download / Save as PDF
+
+
+  Requirement Analysis and System Architecture
+
+*Project:* CareConnect AI — Intelligent Patient Triage Platform
+*Repository:* |sureddimahesh4-hub/careconnect-ai---
+int_6b22152e210d8712a93d8cf8_1797482445|
+*Deliverable:* #1 Requirement Analysis and System Architecture
+
+
+    1. Project Overview
+
+CareConnect AI is a web-based clinical triage and patient intake
+application designed to evaluate user-submitted symptoms and medical
+images, reference a structured clinical knowledge base, and trigger
+alerts for urgent cases. The platform integrates local SQLite user
+authentication with cloud service integrations via AWS (|boto3|).
+
+
+    2. Target Users
+
+  * *Patients / End Users:* Individuals who register/log in, submit
+    symptom descriptions or upload symptom images, and receive automated
+    triage assessments.
+  * *Healthcare Providers / Triage Staff:* Clinicians or responders who
+    receive alerts for high-priority or emergency cases flagged by the
+    triage engine.
+  * *System Administrators / Developers:* Personnel responsible for
+    maintaining the clinical knowledge base, monitoring alerts, managing
+    cloud integrations, and running automated test suites.
+
+
+    3. Functional Requirements
+
+  * *User Authentication & Management:* Allow users to sign up, log in,
+    and manage accounts stored securely in the local database (|
+    careconnect_users.db| via |auth_db.py|).
+  * *Symptom & Media Intake:* Provide a web interface (|templates/
+    index.html|) enabling users to enter symptom details and upload
+    supporting images into the |uploads/| directory.
+  * *AI Triage Assessment:* Process user inputs against the structured
+    clinical knowledge base (|clinical_kb.py|) using the core triage
+    engine (|triage_engine.py|) to classify urgency and recommend next
+    steps.
+  * *Automated Alerting:* Dispatch notifications when critical or high-
+    risk triage results are detected (|alert_service.py|).
+  * *Cloud Service Integration:* Connect with AWS services via |boto3|
+    (|aws_services.py|) for scalable cloud storage, messaging, or
+    backend processing.
+  * *Automated Testing:* Validate core triage logic and edge cases using
+    the unit test suite (|tests/test_triage.py|).
+
+
+    4. Non-Functional Requirements
+
+  * *Security & Privacy:* Protect sensitive credentials using
+    environment variables (|.env|), exclude secrets and virtual
+    environments from version control (|.gitignore|), and isolate user
+    data within the authentication database.
+  * *Reliability & Accuracy:* Maintain consistent triage decisions
+    backed by a centralized clinical knowledge base and verified via
+    automated tests.
+  * *Usability:* Deliver a responsive, single-page web interface (|
+    templates/index.html|) for straightforward symptom submission and
+    image upload.
+  * *Maintainability & Modularity:* Separate core responsibilities into
+    dedicated Python modules (|app.py|, |auth_db.py|, |
+    triage_engine.py|, |clinical_kb.py|, |alert_service.py|, |
+    aws_services.py|) to simplify updates and debugging.
+  * *Scalability:* Leverage AWS cloud integrations (|boto3|) so storage
+    and alerting components can scale with increased patient traffic.
+
+
+    5. System Components
+
+Component / File 	Responsibility
+|templates/index.html| 	Frontend web UI for user interaction,
+authentication, symptom entry, and image uploads.
+|app.py| 	Main web application server handling routing, request/response
+flow, and module orchestration.
+|auth_db.py| & |careconnect_users.db| 	User authentication logic and
+SQLite database for storing user records.
+|triage_engine.py| 	Core decision engine that evaluates patient symptoms
+and determines triage urgency.
+|clinical_kb.py| 	Centralized clinical knowledge base containing symptom
+rules and reference data.
+|alert_service.py| 	Notification module for dispatching urgent triage
+alerts.
+|aws_services.py| 	Cloud integration layer using the AWS SDK (|boto3|).
+|uploads/| 	Local storage directory for uploaded patient symptom images.
+|tests/test_triage.py| 	Automated test suite for verifying triage engine
+behavior.
+|requirements.txt| & |.env| 	Python dependency manifest and environment
+configuration.
+
+
+    6. System Architecture & Data-Flow Design
+
+CareConnect AI follows a *modular layered web architecture*:
+
+ 1. *Presentation Layer:* The user interacts with the web browser
+    through |templates/index.html| to authenticate, describe symptoms,
+    and upload relevant images.
+ 2. *Application Layer (|app.py|):* Receives HTTP requests, saves
+    uploaded media to |uploads/|, verifies user sessions via |
+    auth_db.py|, and forwards symptom data to the triage pipeline.
+ 3. *Business Logic & Knowledge Layer:* |triage_engine.py| queries |
+    clinical_kb.py| to analyze the submitted symptoms and assign a
+    triage severity level.
+ 4. *Notification & Cloud Layer:* High-priority outcomes trigger |
+    alert_service.py|, while |aws_services.py| handles AWS cloud
+    operations via |boto3|.
+ 5. *Data Persistence Layer:* User credentials and profiles are
+    persisted in |careconnect_users.db| (SQLite), and uploaded images
+    are stored in |uploads/|.
+ 6. *Response Flow:* The final triage result and recommended actions are
+    returned from |app.py| to |templates/index.html| for display to the
+    user.
+
